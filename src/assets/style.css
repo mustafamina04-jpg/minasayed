@@ -144,3 +144,10 @@ button.name[aria-expanded="true"] { color: var(--accent); }
 
 /* Section title sits at the right edge on project, note and about pages */
 .col-wide .col-title { text-align: right; }
+
+/* Say hello: shows the email address on hover, copies it on click as a backup to the mail app */
+.hello .hello-email { display: none; }
+.hello:hover .hello-label, .hello:focus-visible .hello-label { display: none; }
+.hello:hover .hello-email, .hello:focus-visible .hello-email { display: inline; }
+.hello.copied .hello-label, .hello.copied .hello-email { display: none; }
+.hello.copied::after { content: "Email copied"; }

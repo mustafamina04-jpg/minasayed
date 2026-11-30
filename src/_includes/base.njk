@@ -28,7 +28,7 @@
 {{ content | safe }}
 </div>
 <nav class="pills">
-  <a href="mailto:{{ site.email }}">Say hello</a>
+  <a class="hello" href="mailto:{{ site.email }}" data-email="{{ site.email }}"><span class="hello-label">Say hello</span><span class="hello-email">{{ site.email }}</span></a>
 </nav>
 {% if page.url == "/" %}<script>
 {
@@ -41,5 +41,15 @@
   });
 }
 </script>{% endif %}
+<script>
+{
+  const hello = document.querySelector(".hello");
+  if (hello) hello.addEventListener("click", () => {
+    try { navigator.clipboard.writeText(hello.dataset.email); } catch (e) {}
+    hello.classList.add("copied");
+    setTimeout(() => hello.classList.remove("copied"), 2000);
+  });
+}
+</script>
 </body>
 </html>
