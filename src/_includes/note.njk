@@ -1,0 +1,16 @@
+---
+layout: base.njk
+---
+<article class="col col-wide">
+  <header class="col-head">
+    <ul class="sub mono">
+      <li><a href="/">ALL NOTES</a></li>
+      <li class="on">{{ kind | upper }}</li>
+      <li>{{ date | shortDate }}</li>
+    </ul>
+    <p class="col-title">Notes,</p>
+  </header>
+  <h1 class="big">‘{{ title }}’</h1>
+  {% if with %}<p class="mono meta">WRITTEN WITH {{ with | upper }}</p>{% endif %}
+  <div class="prose">{{ content | safe }}</div>
+</article>

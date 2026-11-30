@@ -78,6 +78,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .notes li[hidden] { display: none; }
 .note-text { font-family: var(--display); font-size: clamp(24px, 2.2vw, 42px); line-height: 1.08; letter-spacing: -0.01em; }
 .note-text p { margin: 0 0 0.35em; }
+.note-link { display: block; font-family: var(--display); font-size: clamp(24px, 2.2vw, 42px); line-height: 1.08; letter-spacing: -0.01em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+.note-link:hover, .note-link:active { color: var(--accent); }
+.note-with { display: block; margin-top: 6px; color: var(--dim); }
 .notes .mono { display: block; color: var(--dim); }
 .note-title { display: block; font-family: var(--display); font-size: clamp(28px, 2.6vw, 52px); line-height: 1; font-weight: 300; letter-spacing: -0.01em; }
 .notes a:hover .note-title { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1em; }

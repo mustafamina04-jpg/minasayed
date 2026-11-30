@@ -38,7 +38,7 @@ This is Mina's personal portfolio site. It is built with Eleventy and published 
 
 ## Adding a note (thoughts and field notes)
 
-The right-hand column on the home page shows notes as plain text, newest first. Notes have no titles and no separate pages: they are short, loose writing, shown in full. To add one, create `src/notes/<slug>.md`:
+The right-hand column on the home page lists notes, newest first. A note without a title is short, loose writing shown in full as plain text. A note with a `title` (and optional `with:` co-author) is a longer piece: it shows as a clickable title that opens its own page. To add one, create `src/notes/<slug>.md`:
 
 ```markdown
 ---
