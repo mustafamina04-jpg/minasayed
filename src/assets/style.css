@@ -133,3 +133,11 @@ figcaption { margin-top: 6px; }
 .nw { white-space: nowrap; }
 
 .name:hover, .name:active, .video-item a:hover, .prose a:hover { color: var(--accent); }
+
+/* About text revealed under the name on the home page */
+button.name { cursor: pointer; }
+button.name[aria-expanded="true"] { color: var(--accent); }
+.left-top { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.about-panel { margin-top: 20px; padding-right: 8px; overflow-y: auto; font-family: var(--serif); font-size: clamp(13px, 0.95vw, 16px); line-height: 1.4; max-width: 34em; }
+.about-panel p { margin: 0 0 0.8em; }
+.about-panel[hidden] { display: none; }

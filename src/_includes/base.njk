@@ -11,7 +11,14 @@
 <body class="{{ 'home' if page.url == '/' else 'inner' }}">
 <div class="frame">
   <aside class="col col-left">
+    <div class="left-top">
+    {% if page.url == "/" %}
+    <button type="button" class="name" aria-expanded="false" aria-controls="about-panel">{{ site.title | replace(" ", "<br>") | safe }}</button>
+    <div class="about-panel" id="about-panel" hidden>{% include "about-text.html" %}</div>
+    {% else %}
     <a class="name" href="/">{{ site.title | replace(" ", "<br>") | safe }}</a>
+    {% endif %}
+    </div>
     <div class="info mono">
       <p>{% for line in site.descriptors %}{{ line | upper }}<br>{% endfor %}FOUNDER, {% if site.studio.url %}<a href="{{ site.studio.url }}">{{ site.studio.name | upper }}</a>{% else %}<span class="studio-link">{{ site.studio.name | upper }}</span>{% endif %}</p>
       <p>{% for l in site.links %}{% if l.url %}<a href="{{ l.url }}">{{ l.name | upper }}</a>{% else %}{{ l.name | upper }}{% endif %}<br>{% endfor %}</p>
@@ -20,8 +27,18 @@
 {{ content | safe }}
 </div>
 <nav class="pills">
-  <a href="/about/">About</a>
   <a href="mailto:{{ site.email }}">Say hello</a>
 </nav>
+{% if page.url == "/" %}<script>
+{
+  const btn = document.querySelector("button.name");
+  const panel = document.getElementById("about-panel");
+  btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!open));
+    panel.hidden = open;
+  });
+}
+</script>{% endif %}
 </body>
 </html>
