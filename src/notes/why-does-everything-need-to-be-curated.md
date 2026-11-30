@@ -1,7 +1,7 @@
 ---
 title: Why Does Everything Need to Be Curated?
 kind: thought
-date: 2026-11-30
+date: 2026-11-30T22:42:00Z
 ---
 
 Maybe it's my proximity to the art world, but everything has a curatorial theme now. And there's always some niche curator telling people what to think.

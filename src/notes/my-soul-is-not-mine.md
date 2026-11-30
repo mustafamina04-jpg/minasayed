@@ -1,7 +1,7 @@
 ---
 title: my soul is not mine, i am its song
 kind: thought
-date: 2026-11-30
+date: 2026-11-30T23:40:00Z
 ---
 
 One day I want to sleep under a tree that whispers,<br>
