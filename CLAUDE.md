@@ -38,16 +38,15 @@ This is Mina's personal portfolio site. It is built with Eleventy and published 
 
 ## Adding a note (thoughts and field notes)
 
-The right-hand column on the home page lists notes, newest first. To add one, create `src/notes/<slug>.md`:
+The right-hand column on the home page shows notes as plain text, newest first. Notes have no titles and no separate pages: they are short, loose writing, shown in full. To add one, create `src/notes/<slug>.md`:
 
 ```markdown
 ---
-title: who is the museum for?
 kind: thought        # "thought" or "field note"
 date: 2026-12-01
 ---
 
-The text of the note.
+The text of the note, in Mina's exact words.
 ```
 
 ## Other common edits

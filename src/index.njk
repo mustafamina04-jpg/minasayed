@@ -28,11 +28,11 @@ layout: base.njk
     </ul>
     <h2 class="col-title">Notes,</h2>
   </header>
-  {%- set notes = collections.notes | reverse %}
+  {%- set notes = collections.notes | sort(false, false, "date") | reverse %}
   {% if notes.length %}
   <ul class="notes">
     {% for n in notes %}
-    <li data-kind="{{ n.data.kind }}"><a href="{{ n.url }}"><span class="mono">{{ n.data.date | shortDate }} &nbsp; {{ n.data.kind | upper }}</span><span class="note-title">{{ n.data.title }}</span></a></li>
+    <li data-kind="{{ n.data.kind }}"><span class="mono">{{ n.data.date | shortDate }} &nbsp; {{ n.data.kind | upper }}</span><div class="note-text">{{ n.templateContent | safe }}</div></li>
     {% endfor %}
   </ul>
   {% else %}
