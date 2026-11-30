@@ -157,3 +157,9 @@ button.name[aria-expanded="true"] { color: var(--accent); }
 a, a *, button, button *, .studio-link { cursor: url("cursor.svg") 26 6, pointer !important; }
 .about-panel a, .about a { text-decoration: underline; text-underline-offset: 2px; }
 .about-panel a:hover, .about a:hover { color: var(--accent); }
+
+/* Portrait at the top of the About text */
+.portrait { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 0 16px; }
+.about .portrait { max-width: 420px; margin-bottom: 24px; }
+.left-top { overflow: hidden; margin-bottom: 16px; }
+.about-panel { flex: 1; min-height: 0; }
