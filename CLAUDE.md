@@ -18,6 +18,7 @@ This is Mina's personal portfolio site. It is built with Eleventy and published 
    summary: One line, used for search engines and link previews.
    video: https://vimeo.com/123456   # optional, one YouTube or Vimeo link
    ambient_video: https://youtu.be/... # optional, plays silently on a loop with no controls
+   ambient_ratio: 16 / 9              # optional, the video's width / height, so there are no black bars
    videos:                            # optional, several films, each with a title
      - title: 01 Impressions
        url: https://youtu.be/...

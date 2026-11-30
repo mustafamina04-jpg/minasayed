@@ -21,7 +21,7 @@ layout: base.njk
     {% if role %}ROLE: {{ role | upper }}{% endif %}
   </p>
   <div class="prose">{{ content | safe }}</div>
-  {% if ambient_video %}<div class="video ambient"><iframe src="{{ ambient_video | ambientUrl }}" allow="autoplay; encrypted-media; picture-in-picture" loading="eager" title="{{ title }} video" tabindex="-1"></iframe></div>{% endif %}
+  {% if ambient_video %}<div class="video ambient"{% if ambient_ratio %} style="aspect-ratio: {{ ambient_ratio }}"{% endif %}><iframe src="{{ ambient_video | ambientUrl }}" allow="autoplay; encrypted-media; picture-in-picture" loading="eager" title="{{ title }} video" tabindex="-1"></iframe></div>{% endif %}
   {%- set vids = videos or ([{ title: "", url: video }] if video else []) -%}
   {% if vids.length %}
   <section class="videos">
