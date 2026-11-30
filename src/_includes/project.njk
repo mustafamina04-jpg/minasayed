@@ -1,0 +1,47 @@
+---
+layout: base.njk
+---
+{%- set list = collections.projects -%}
+{%- set idx = 0 -%}
+{%- for p in list %}{% if p.url == page.url %}{% set idx = loop.index0 %}{% endif %}{% endfor -%}
+{%- set next = list[idx + 1] if (idx + 1) < list.length else list[0] -%}
+<article class="col col-wide">
+  <header class="col-head">
+    <ul class="sub mono">
+      <li><a href="/">ALL WORK</a></li>
+      <li class="on">{{ category | upper }}</li>
+      <li>NO. {{ number | pad }}</li>
+    </ul>
+    <p class="col-title">Work,</p>
+  </header>
+  <h1 class="big">‘{{ title }}’</h1>
+  <p class="mono meta">
+    {% if context %}CONTEXT: {{ context | upper }}<br>{% endif %}
+    {% if year %}YEAR: {{ year }}<br>{% endif %}
+    {% if role %}ROLE: {{ role | upper }}{% endif %}
+  </p>
+  <div class="prose">{{ content | safe }}</div>
+  {%- set vids = videos or ([{ title: "", url: video }] if video else []) -%}
+  {% if vids.length %}
+  <section class="videos">
+  {% for v in vids %}
+    <figure class="video-item">
+      <div class="video"><iframe src="{{ v.url | embedUrl }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="{{ v.title or title }}"></iframe></div>
+      <figcaption class="mono">{% if v.title %}{{ v.title | upper }} &nbsp; {% endif %}<a href="{{ v.url }}">WATCH ON {{ "VIMEO" if "vimeo" in v.url else "YOUTUBE" }}</a></figcaption>
+    </figure>
+  {% endfor %}
+  </section>
+  {% endif %}
+  <section class="gallery">
+  {% for img in images %}
+    <figure class="{{ 'wide' if img.wide else 'tall' }}">
+      <img src="{{ page.url }}{{ img.file }}" alt="{{ title }}, image {{ loop.index }}" loading="{{ 'eager' if loop.first else 'lazy' }}" width="{{ img.w }}" height="{{ img.h }}">
+      {% if captions and captions[img.file] %}<figcaption class="mono">{{ captions[img.file] | upper }}</figcaption>{% endif %}
+    </figure>
+  {% endfor %}
+  </section>
+  {% if next %}
+  <p class="mono next-label">NEXT:</p>
+  <a class="big next" href="{{ next.url }}">{% set w = next.data.title.split(" ") %}<span class="nw">‘{% if next.data.cover %}<img class="thumb" src="{{ next.url }}{{ next.data.cover }}" alt="">{% endif %}{{ w[0] }}</span>{% if w.length > 1 %} {{ w.slice(1).join(" ") }}{% endif %}’</a>
+  {% endif %}
+</article>

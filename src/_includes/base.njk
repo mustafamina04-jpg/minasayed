@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ summary or site.tagline }}">
+<link rel="preload" href="/assets/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="{{ 'home' if page.url == '/' else 'inner' }}">
+<div class="frame">
+  <aside class="col col-left">
+    <a class="name" href="/">{{ site.title | replace(" ", "<br>") | safe }}</a>
+    <div class="info mono">
+      <p>{% for line in site.descriptors %}{{ line | upper }}<br>{% endfor %}FOUNDER, {% if site.studio.url %}<a href="{{ site.studio.url }}">{{ site.studio.name | upper }}</a>{% else %}<span class="studio-link">{{ site.studio.name | upper }}</span>{% endif %}</p>
+      <p>{% for l in site.links %}{% if l.url %}<a href="{{ l.url }}">{{ l.name | upper }}</a>{% else %}{{ l.name | upper }}{% endif %}<br>{% endfor %}</p>
+    </div>
+  </aside>
+{{ content | safe }}
+</div>
+<nav class="pills">
+  <a href="/about/">About</a>
+  <a href="mailto:{{ site.email }}">Say hello</a>
+</nav>
+</body>
+</html>

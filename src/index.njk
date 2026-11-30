@@ -1,0 +1,70 @@
+---
+layout: base.njk
+---
+<section class="col col-mid">
+  <header class="col-head">
+    <ul class="sub mono" aria-label="Filter work">
+      <li><button type="button" class="on" data-filter="all">ALL</button></li>
+      {%- for category, items in collections.projects | groupby("data.category") %}
+      <li><button type="button" data-filter="{{ category }}">{{ category | upper }}</button></li>
+      {%- endfor %}
+    </ul>
+    <h1 class="col-title">Work,</h1>
+  </header>
+  <p class="big work-list">
+  {%- for p in collections.projects %}
+    <a class="item" href="{{ p.url }}" data-cat="{{ p.data.category }}" data-meta="{{ [p.data.context, p.data.year] | select | join(', ') | upper }}">{% set w = p.data.title.split(" ") %}<span class="nw">‘{% if p.data.cover %}<img class="thumb" src="{{ p.url }}{{ p.data.cover }}" alt="">{% endif %}{{ w[0] }}</span>{% if w.length > 1 %} {{ w.slice(1).join(" ") }}{% endif %}’<span class="comma">,</span></a>
+  {% endfor -%}
+  </p>
+  <p class="mono detail" aria-live="polite">{{ collections.projects.length }} PROJECTS</p>
+</section>
+
+<section class="col col-right">
+  <header class="col-head">
+    <ul class="sub mono" aria-label="Filter notes">
+      <li><button type="button" class="on" data-nfilter="all">ALL</button></li>
+      <li><button type="button" data-nfilter="thought">THOUGHTS</button></li>
+      <li><button type="button" data-nfilter="field note">FIELD NOTES</button></li>
+    </ul>
+    <h2 class="col-title">Notes,</h2>
+  </header>
+  {%- set notes = collections.notes | reverse %}
+  {% if notes.length %}
+  <ul class="notes">
+    {% for n in notes %}
+    <li data-kind="{{ n.data.kind }}"><a href="{{ n.url }}"><span class="mono">{{ n.data.date | shortDate }} &nbsp; {{ n.data.kind | upper }}</span><span class="note-title">{{ n.data.title }}</span></a></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="mono empty">COMING SOON</p>
+  {% endif %}
+</section>
+
+<script>
+{
+  const items = [...document.querySelectorAll(".work-list .item")];
+  const detail = document.querySelector(".detail");
+  const total = detail.textContent;
+  const markLast = () => {
+    const shown = items.filter((i) => !i.hidden);
+    items.forEach((i) => i.classList.toggle("last", i === shown[shown.length - 1]));
+    return shown.length;
+  };
+  markLast();
+  document.querySelectorAll("[data-filter]").forEach((b, _, all) => b.addEventListener("click", () => {
+    all.forEach((x) => x.classList.toggle("on", x === b));
+    items.forEach((i) => { i.hidden = b.dataset.filter !== "all" && i.dataset.cat !== b.dataset.filter; });
+    const n = markLast();
+    detail.textContent = n + (n === 1 ? " PROJECT" : " PROJECTS");
+  }));
+  items.forEach((i) => {
+    i.addEventListener("mouseenter", () => { detail.textContent = i.dataset.meta || i.dataset.cat.toUpperCase(); });
+    i.addEventListener("mouseleave", () => { const n = items.filter((x) => !x.hidden).length; detail.textContent = n + (n === 1 ? " PROJECT" : " PROJECTS"); });
+  });
+  const notes = document.querySelectorAll(".notes li");
+  document.querySelectorAll("[data-nfilter]").forEach((b, _, all) => b.addEventListener("click", () => {
+    all.forEach((x) => x.classList.toggle("on", x === b));
+    notes.forEach((n) => { n.hidden = b.dataset.nfilter !== "all" && n.dataset.kind !== b.dataset.nfilter; });
+  }));
+}
+</script>
