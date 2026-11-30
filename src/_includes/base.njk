@@ -6,7 +6,7 @@
 <title>{% if title %}{{ title }} | {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ summary or site.tagline }}">
 <link rel="preload" href="/assets/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={{ build }}">
 </head>
 <body class="{{ 'home' if page.url == '/' else 'inner' }}">
 <div class="frame">
