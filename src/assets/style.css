@@ -141,3 +141,6 @@ button.name[aria-expanded="true"] { color: var(--accent); }
 .about-panel { margin-top: 20px; padding-right: 8px; overflow-y: auto; font-family: var(--serif); font-size: clamp(13px, 0.95vw, 16px); line-height: 1.4; max-width: 34em; }
 .about-panel p { margin: 0 0 0.8em; }
 .about-panel[hidden] { display: none; }
+
+/* Section title sits at the right edge on project, note and about pages */
+.col-wide .col-title { text-align: right; }
