@@ -2,11 +2,13 @@
 title: the not so far place
 number: 13
 category: research
-summary: An interactive prototype where artworks from UAE collections sit together under a tree on an industrial street in Dubai, and speak.
+summary: A show that comes to you, bringing art and history out of galleries and museums and into the places where people already gather.
 ---
 
-The Not So Far Place is an interactive prototype set under a single tree on an industrial street in Dubai, between a printing press, a carpentry workshop and a parked bus.
+The Not So Far Place is a show that comes to you. It brings art and history out of galleries and museums and into the places where people already gather. This first one sits under a ghaf tree in Al Quoz, where workers meet, rest and spend time together.
 
-Artworks held by institutions across the UAE are brought out of their galleries and placed in the shade, among them Andrew Riad's Heliopolis: Family Portrait (NIKA Project Space), Batoul S'himi's Monde Arabe Sous Pression (Barjeel Art Foundation), Vikram Divecha's Beej (Seeds from Pakistan) (Sharjah Art Foundation), Mohammed Ahmed Ibrahim's Mineral Water (Lawrie Shabibi) and a Bodhisattva by an unknown Kushan-era craftsman (Louvre Abu Dhabi).
+Migrant and blue-collar workers make up much of the UAE's population, yet they are largely absent from its so-called cultural centers. The Not So Far Place is a researched institutional critique of that absence. It is also a model for a new kind of exhibition, one that is built around the community rather than asking the community to come to it.
 
-Visitors tap a work to sit beside it and listen. Each work speaks in the first person about where it came from and who made it. The experience is offered in English, Arabic, Hindi, Urdu, Tagalog and French.
+Tap a work to sit beside it. It will tell you its story and ask you a question. You can answer by typing or speaking, and hear what others have shared.
+
+The Tree of What We Carried brings together works about objects that came to the UAE by hand, carried by the people who live and work here.
