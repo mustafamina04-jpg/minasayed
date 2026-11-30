@@ -2,6 +2,7 @@
 title: the not so far place
 number: 13
 category: research
+context: MFA in Trans-Disciplinary Design, American University of Sharjah. Class led by Dr. Zinka Bejtic
 summary: A show that comes to you, bringing art and history out of galleries and museums and into the places where people already gather.
 ---
 
