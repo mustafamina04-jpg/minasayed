@@ -49,7 +49,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .name { display: block; text-align: left; font-family: var(--display); font-weight: 300; font-size: var(--big); line-height: 0.92; letter-spacing: -0.02em; padding-top: 8px; }
 .info { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; text-align: left; padding-bottom: 32px; }
 .info p { margin: 0; overflow-wrap: anywhere; }
-.info a, .studio-link { text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.info a, .studio-link { text-decoration: none; cursor: pointer; }
 .info a:hover, .info a:active, .studio-link:hover { color: var(--accent); }
 
 /* Column headers: small typewriter menu on the left, big title */

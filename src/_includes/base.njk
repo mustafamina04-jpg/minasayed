@@ -20,8 +20,8 @@
     {% endif %}
     </div>
     <div class="info mono">
-      <p>{% for line in site.descriptors %}{{ line | upper }}<br>{% endfor %}FOUNDER, {% if site.studio.url %}<a href="{{ site.studio.url }}">{{ site.studio.name | upper }}</a>{% else %}<span class="studio-link">{{ site.studio.name | upper }}</span>{% endif %}</p>
-      <p>{% for l in site.links %}{% if l.url %}<a href="{{ l.url }}">{{ l.name | upper }}</a>{% else %}{{ l.name | upper }}{% endif %}<br>{% endfor %}</p>
+      <p>{% for line in site.descriptors %}{{ line | upper }}<br>{% endfor %}FOUNDER, {% if site.studio.url %}<a href="{{ site.studio.url }}" target="_blank" rel="noopener">{{ site.studio.name | upper }}</a>{% else %}<span class="studio-link">{{ site.studio.name | upper }}</span>{% endif %}</p>
+      <p>{% for l in site.links %}{% if l.url %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name | upper }}</a>{% else %}{{ l.name | upper }}{% endif %}<br>{% endfor %}</p>
     </div>
   </aside>
 {{ content | safe }}
