@@ -151,3 +151,7 @@ button.name[aria-expanded="true"] { color: var(--accent); }
 .hello:hover .hello-email, .hello:focus-visible .hello-email { display: inline; }
 .hello.copied .hello-label, .hello.copied .hello-email { display: none; }
 .hello.copied::after { content: "Email copied"; }
+
+/* Rocket cursor everywhere (falls back to the normal cursor if a browser can't show it) */
+html, body { cursor: url("cursor.svg") 26 6, auto; }
+a, button, [role="button"], .studio-link, .hello { cursor: url("cursor.svg") 26 6, pointer; }
