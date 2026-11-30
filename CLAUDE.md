@@ -17,6 +17,7 @@ This is Mina's personal portfolio site. It is built with Eleventy and published 
    role: identity, packaging
    summary: One line, used for search engines and link previews.
    video: https://vimeo.com/123456   # optional, one YouTube or Vimeo link
+   ambient_video: https://youtu.be/... # optional, plays silently on a loop with no controls
    videos:                            # optional, several films, each with a title
      - title: 01 Impressions
        url: https://youtu.be/...

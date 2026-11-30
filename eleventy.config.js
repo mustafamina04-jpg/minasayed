@@ -40,6 +40,14 @@ export default function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter("pad", (n) => String(n ?? "").padStart(2, "0"));
+  // Silent, looping, autoplaying YouTube embed with as little YouTube interface as YouTube allows.
+  eleventyConfig.addFilter("ambientUrl", (url = "") => {
+    const yt = url.match(/(?:youtu\.be\/|v=)([\w-]{11})/);
+    if (!yt) return url;
+    const id = yt[1];
+    return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&rel=0&playsinline=1&disablekb=1&iv_load_policy=3&fs=0`;
+  });
+
   eleventyConfig.addFilter("lower", (s = "") => String(s).toLowerCase());
 
   return {

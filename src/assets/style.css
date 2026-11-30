@@ -163,3 +163,7 @@ a, a *, button, button *, .studio-link { cursor: url("cursor.svg") 26 6, pointer
 .about .portrait { max-width: 420px; margin-bottom: 24px; }
 .left-top { overflow: hidden; margin-bottom: 16px; }
 .about-panel { flex: 1; min-height: 0; }
+
+/* Silent looping video: no clicks reach YouTube, so its controls and overlays stay hidden */
+.video.ambient { margin-top: 40px; overflow: hidden; background: #000; }
+.video.ambient iframe { pointer-events: none; transform: scale(1.02); }
