@@ -3,8 +3,12 @@ title: dibba walk, uae
 kind: field note
 date: 2026-04-19
 image_folder: /assets/notes/dibba-walk/
-thumb: 01.jpg
+thumb: 06.jpg
 images:
+  - file: 06.jpg
+    alt: "A boat covered in patterned rugs and weighed down with rocks on the pavement"
+    w: 1728
+    h: 2304
   - file: 01.jpg
     alt: "Giant orange clay pots on a roundabout behind a yield sign"
     w: 1728
@@ -25,10 +29,6 @@ images:
     alt: "Small crabs on mossy rocks as a wave breaks over them"
     w: 1932
     h: 2576
-  - file: 06.jpg
-    alt: "A boat covered in patterned rugs and weighed down with rocks on the pavement"
-    w: 1728
-    h: 2304
   - file: 07.jpg
     alt: "Two photos: a boat on blue barrels in a sandy lot below mountains, and a rusted anchor on paving"
     w: 1932
