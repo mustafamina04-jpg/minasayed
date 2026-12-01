@@ -172,3 +172,11 @@ a, a *, button, button *, .studio-link { cursor: url("cursor.svg") 26 6, pointer
 /* Silent looping video: no clicks reach YouTube, so its controls and overlays stay hidden */
 .video.ambient { margin-top: 40px; overflow: hidden; background: transparent; }
 .video.ambient iframe { pointer-events: none; transform: scale(1.03); }
+
+/* Desktop: each column scrolls on its own (work and notes are independent) */
+@media (min-width: 901px) {
+  html, body { height: 100%; overflow: hidden; }
+  .frame { height: 100vh; min-height: 0; }
+  .col-mid, .col-right, .col-wide { height: 100vh; overflow-y: auto; overscroll-behavior: contain; }
+  .col-mid, .col-right { padding-bottom: 120px; }
+}
