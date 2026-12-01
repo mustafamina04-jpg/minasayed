@@ -1,7 +1,7 @@
 ---
 title: farm visit, egypt
 kind: field note
-date: 2026-12-01
+date: 2021-08-24
 image_folder: /assets/notes/farm-visit-egypt/
 thumb: 04.jpg
 images:
