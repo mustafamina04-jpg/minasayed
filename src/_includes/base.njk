@@ -51,5 +51,18 @@
   });
 }
 </script>
+<script>
+{
+  // Reveal a column's scrollbar only when the cursor comes within 28px of its right edge.
+  const cols = document.querySelectorAll(".col-mid, .col-right, .col-wide, .about-panel");
+  cols.forEach((col) => {
+    col.addEventListener("mousemove", (e) => {
+      const r = col.getBoundingClientRect();
+      col.classList.toggle("show-bar", r.right - e.clientX < 28);
+    });
+    col.addEventListener("mouseleave", () => col.classList.remove("show-bar"));
+  });
+}
+</script>
 </body>
 </html>

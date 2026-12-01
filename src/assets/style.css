@@ -180,3 +180,11 @@ a, a *, button, button *, .studio-link { cursor: url("cursor.svg") 26 6, pointer
   .col-mid, .col-right, .col-wide { height: 100vh; overflow-y: auto; overscroll-behavior: contain; }
   .col-mid, .col-right { padding-bottom: 120px; }
 }
+
+/* Hidden pink scrollbars: invisible while scrolling, a thin magenta bar only when the cursor is near the column's right edge */
+.col-mid, .col-right, .col-wide, .about-panel { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.col-mid.show-bar, .col-right.show-bar, .col-wide.show-bar, .about-panel.show-bar { scrollbar-color: var(--accent) transparent; }
+.col-mid::-webkit-scrollbar, .col-right::-webkit-scrollbar, .col-wide::-webkit-scrollbar, .about-panel::-webkit-scrollbar { width: 4px; }
+.col-mid::-webkit-scrollbar-track, .col-right::-webkit-scrollbar-track, .col-wide::-webkit-scrollbar-track, .about-panel::-webkit-scrollbar-track { background: transparent; }
+.col-mid::-webkit-scrollbar-thumb, .col-right::-webkit-scrollbar-thumb, .col-wide::-webkit-scrollbar-thumb, .about-panel::-webkit-scrollbar-thumb { background: transparent; border-radius: 4px; }
+.show-bar::-webkit-scrollbar-thumb { background: var(--accent) !important; }
