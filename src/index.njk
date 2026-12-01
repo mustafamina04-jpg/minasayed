@@ -32,7 +32,7 @@ layout: base.njk
   {% if notes.length %}
   <ul class="notes">
     {% for n in notes %}
-    <li data-kind="{{ n.data.kind }}"><span class="mono">{{ n.data.date | shortDate }} &nbsp; {{ n.data.kind | upper }}</span>{% if n.data.title %}<a class="note-link" href="{{ n.url }}">{{ n.data.title }}</a>{% if n.data.with %}<span class="mono note-with">WITH {{ n.data.with | upper }}</span>{% endif %}{% else %}<div class="note-text">{{ n.templateContent | safe }}</div>{% endif %}</li>
+    <li data-kind="{{ n.data.kind }}"><span class="mono">{{ n.data.date | shortDate }} &nbsp; {{ n.data.kind | upper }}</span>{% if n.data.title %}<a class="note-link" href="{{ n.url }}">{% if n.data.thumb %}<img class="note-thumb" src="{{ n.data.image_folder }}{{ n.data.thumb }}" alt="" loading="lazy">{% endif %}{{ n.data.title }}</a>{% if n.data.with %}<span class="mono note-with">WITH {{ n.data.with | upper }}</span>{% endif %}{% else %}<div class="note-text">{{ n.templateContent | safe }}</div>{% endif %}</li>
     {% endfor %}
   </ul>
   {% else %}

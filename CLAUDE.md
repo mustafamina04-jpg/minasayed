@@ -51,6 +51,8 @@ date: 2026-12-01
 The text of the note, in Mina's exact words.
 ```
 
+A titled note can also hold images: put them in `src/assets/notes/<slug>/` and add `image_folder`, `thumb` (shown as a small thumbnail above the title on the home page) and an `images` list (`file`, `alt`, `w`, `h`) to its front matter. See `what-happens-to-a-plant-that-doesnt-get-watered.md`.
+
 ## Other common edits
 
 - Name, tagline, email, Instagram, Studio Mawj link: `src/_data/site.json`

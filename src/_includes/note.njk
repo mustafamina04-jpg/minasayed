@@ -13,4 +13,5 @@ layout: base.njk
   <h1 class="big">‘{{ title }}’</h1>
   {% if with %}<p class="mono meta">WRITTEN WITH {{ with | upper }}</p>{% endif %}
   <div class="prose">{{ content | safe }}</div>
+  {% if images %}<div class="note-images">{% for img in images %}<img src="{{ image_folder }}{{ img.file }}" alt="{{ img.alt }}" width="{{ img.w }}" height="{{ img.h }}" loading="{{ 'eager' if loop.first else 'lazy' }}">{% endfor %}</div>{% endif %}
 </article>
