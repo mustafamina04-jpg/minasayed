@@ -9,10 +9,6 @@ images:
     alt: "Wild grass in the foreground of a construction site wrapped in dark netting, a tower behind it"
     w: 2400
     h: 1599
-  - file: 02.jpg
-    alt: "Grass stalks in front of a netted construction block and an office tower"
-    w: 2400
-    h: 1599
   - file: 03.jpg
     alt: "A Dubai Miracle Garden sign standing in an empty sandy lot by the road"
     w: 2400
