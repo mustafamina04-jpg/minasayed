@@ -3,7 +3,7 @@ title: an observation on sails
 kind: field note
 date: 2021-10-27
 image_folder: /assets/notes/an-observation-on-sails/
-thumb: 01.jpg
+thumb: 02.jpg
 images:
   - file: 01.jpg
     alt: "A felucca with a full white sail on the Nile, apartment towers along the bank behind it"
