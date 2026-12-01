@@ -67,7 +67,7 @@
         if (ratio >= 1 || r.height === 0) return false;
         const h = Math.max(48, r.height * ratio);
         const top = r.top + (r.height - h) * (col.scrollTop / (col.scrollHeight - col.clientHeight));
-        bar.style.height = h + "px"; bar.style.top = top + "px"; bar.style.left = (r.right - 7) + "px";
+        bar.style.height = h + "px"; bar.style.top = top + "px"; bar.style.left = (r.right - 24) + "px";
         return true;
       };
       const schedule = () => { if (!frame) frame = requestAnimationFrame(() => { frame = null; place(); }); };
@@ -78,13 +78,18 @@
         clearTimeout(hideTimer);
         hideTimer = setTimeout(hide, 1200);
       };
-      col.addEventListener("mousemove", () => { if (Date.now() - lastWheel > 350) showForAMoment(); });
-      col.addEventListener("wheel", () => { lastWheel = Date.now(); if (!drag && !overBar) { clearTimeout(hideTimer); bar.classList.remove("on"); } }, { passive: true });
+      let nearEdge = false;
+      col.addEventListener("mousemove", (e) => {
+        nearEdge = col.getBoundingClientRect().right - e.clientX < 48;
+        if (nearEdge) { if (place()) { bar.classList.add("on"); clearTimeout(hideTimer); } return; }
+        if (Date.now() - lastWheel > 350) showForAMoment();
+      });
+      col.addEventListener("wheel", () => { lastWheel = Date.now(); if (!drag && !overBar && !nearEdge) { clearTimeout(hideTimer); bar.classList.remove("on"); } }, { passive: true });
       col.addEventListener("scroll", schedule, { passive: true });
-      col.addEventListener("mouseleave", (e) => { if (e.relatedTarget !== bar) { clearTimeout(hideTimer); hideTimer = setTimeout(hide, 300); } });
+      col.addEventListener("mouseleave", (e) => { nearEdge = false; if (e.relatedTarget !== bar) { clearTimeout(hideTimer); hideTimer = setTimeout(hide, 300); } });
       bar.addEventListener("mouseenter", () => { overBar = true; clearTimeout(hideTimer); });
       bar.addEventListener("mouseleave", () => { overBar = false; hideTimer = setTimeout(hide, 600); });
-      bar.addEventListener("mousedown", (e) => { e.preventDefault(); drag = { y: e.clientY, top: col.scrollTop }; bar.classList.add("drag"); });
+      bar.addEventListener("mousedown", (e) => { e.preventDefault(); drag = { y: e.clientY, top: col.scrollTop }; bar.classList.add("drag"); document.body.classList.add("dragging-bar"); });
       window.addEventListener("mousemove", (e) => {
         if (!drag) return;
         const r = col.getBoundingClientRect();
@@ -92,7 +97,7 @@
         col.scrollTop = drag.top + (e.clientY - drag.y) * (col.scrollHeight - col.clientHeight) / (r.height - h);
         schedule();
       });
-      window.addEventListener("mouseup", () => { if (drag) { drag = null; bar.classList.remove("drag"); hideTimer = setTimeout(hide, 900); } });
+      window.addEventListener("mouseup", () => { if (drag) { drag = null; bar.classList.remove("drag"); document.body.classList.remove("dragging-bar"); hideTimer = setTimeout(hide, 900); } });
       window.addEventListener("resize", schedule);
     });
   }
