@@ -25,4 +25,8 @@ images:
     alt: "A smiling boatman in a galabeya pulling a green rope at the bow of a felucca on the Nile"
     w: 2400
     h: 1599
+  - file: 06.jpg
+    alt: "Men in galabeyas climbing from a dock onto a felucca, masts and ropes overhead on the Nile"
+    w: 2400
+    h: 1599
 ---
