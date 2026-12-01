@@ -3,7 +3,7 @@ title: farm visit, egypt
 kind: field note
 date: 2026-12-01
 image_folder: /assets/notes/farm-visit-egypt/
-thumb: 01.jpg
+thumb: 04.jpg
 images:
   - file: 01.jpg
     alt: "A path between banana plants, a bunch of green bananas hanging in the middle"
