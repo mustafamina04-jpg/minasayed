@@ -25,10 +25,6 @@ images:
     alt: "Reflections of trees in a shallow pool with metal plates on its floor"
     w: 2400
     h: 1599
-  - file: 07.jpg
-    alt: "A close-up of safety mesh, a shovel and a caution sign in the sand"
-    w: 2400
-    h: 1599
   - file: 08.jpg
     alt: "Safety mesh, a shovel and an upturned wheelbarrow, seen from above"
     w: 2400
