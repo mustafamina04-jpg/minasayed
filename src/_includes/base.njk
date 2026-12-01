@@ -53,15 +53,43 @@
 </script>
 <script>
 {
-  // Reveal a column's scrollbar only when the cursor comes within 28px of its right edge.
-  const cols = document.querySelectorAll(".col-mid, .col-right, .col-wide, .about-panel");
-  cols.forEach((col) => {
-    col.addEventListener("mousemove", (e) => {
-      const r = col.getBoundingClientRect();
-      col.classList.toggle("show-bar", r.right - e.clientX < 28);
+  // Thin magenta scrollbar per column, shown only when the cursor is within 28px of the column's right edge.
+  if (window.matchMedia("(min-width: 901px)").matches) {
+    document.querySelectorAll(".col-mid, .col-right, .col-wide, .about-panel").forEach((col) => {
+      const bar = document.createElement("div");
+      bar.className = "pink-bar";
+      document.body.appendChild(bar);
+      let near = false, drag = null;
+      const place = () => {
+        const r = col.getBoundingClientRect();
+        const ratio = col.clientHeight / col.scrollHeight;
+        if (ratio >= 1 || r.height === 0) { bar.classList.remove("on"); return false; }
+        const h = Math.max(40, r.height * ratio);
+        const top = r.top + (r.height - h) * (col.scrollTop / (col.scrollHeight - col.clientHeight));
+        bar.style.height = h + "px"; bar.style.top = top + "px"; bar.style.left = (r.right - 6) + "px";
+        return true;
+      };
+      const show = (on) => { if (place()) bar.classList.toggle("on", on || !!drag); };
+      col.addEventListener("mousemove", (e) => { near = col.getBoundingClientRect().right - e.clientX < 28; show(near); });
+      col.addEventListener("mouseleave", (e) => { if (e.relatedTarget !== bar) { near = false; show(false); } });
+      bar.addEventListener("mouseleave", () => { if (!drag) show(false); });
+      col.addEventListener("scroll", () => { if (near || drag) place(); });
+      bar.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        drag = { y: e.clientY, top: col.scrollTop };
+        bar.classList.add("drag");
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!drag) return;
+        const r = col.getBoundingClientRect();
+        const h = parseFloat(bar.style.height);
+        col.scrollTop = drag.top + (e.clientY - drag.y) * (col.scrollHeight - col.clientHeight) / (r.height - h);
+        place();
+      });
+      window.addEventListener("mouseup", () => { if (drag) { drag = null; bar.classList.remove("drag"); show(near); } });
+      window.addEventListener("resize", () => place());
     });
-    col.addEventListener("mouseleave", () => col.classList.remove("show-bar"));
-  });
+  }
 }
 </script>
 </body>
