@@ -1,7 +1,7 @@
 ---
 title: sarah and the book station
 kind: thought
-date: 2026-11-30T22:10:00Z
+date: 2025-04-20T12:00:00Z
 with: Gautami Reddy
 ---
 
