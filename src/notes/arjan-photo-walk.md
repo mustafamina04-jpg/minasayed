@@ -1,8 +1,8 @@
 ---
-title: leftovers
+title: arjan photo walk
 kind: field note
 date: 2020-01-01
-image_folder: /assets/notes/leftovers/
+image_folder: /assets/notes/arjan-photo-walk/
 thumb: 01.jpg
 images:
   - file: 01.jpg
