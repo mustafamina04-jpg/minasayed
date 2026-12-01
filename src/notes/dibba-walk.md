@@ -1,7 +1,7 @@
 ---
 title: dibba walk, uae
 kind: field note
-date: 2026-12-01
+date: 2026-04-19
 image_folder: /assets/notes/dibba-walk/
 thumb: 01.jpg
 images:
