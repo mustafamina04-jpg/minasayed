@@ -1,6 +1,6 @@
 ---
 title: public art commissions timeline
-number: 6
+number: 7
 category: arts and culture
 context: Alserkal Arts Foundation, Common Room
 role: installation design, illustration

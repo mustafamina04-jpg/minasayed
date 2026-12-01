@@ -1,6 +1,6 @@
 ---
 title: not (so) guilty
-number: 7
+number: 3
 category: branding
 context: Bukhash Brothers
 role: naming, strategy, visual identity, packaging

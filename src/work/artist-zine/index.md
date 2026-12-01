@@ -1,6 +1,6 @@
 ---
 title: artist zine design
-number: 5
+number: 11
 category: arts and culture
 context: Written by researcher İdil Akıncı
 role: editorial design

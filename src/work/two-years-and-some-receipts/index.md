@@ -1,6 +1,6 @@
 ---
 title: two years and some receipts
-number: 10
+number: 12
 category: personal work
 context: Exhibited at MiZa, Abu Dhabi
 role: installation

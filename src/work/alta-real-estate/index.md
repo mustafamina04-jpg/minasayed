@@ -1,6 +1,6 @@
 ---
 title: alta real estate
-number: 12
+number: 2
 cover: 04.jpg
 category: branding
 context: Bukhash Brothers

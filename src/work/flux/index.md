@@ -1,6 +1,6 @@
 ---
 title: flux*
-number: 11
+number: 9
 cover: 04.jpg
 category: branding
 context: Freelance

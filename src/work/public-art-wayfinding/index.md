@@ -1,6 +1,6 @@
 ---
 title: public art commissions wayfinding
-number: 3
+number: 5
 cover: cover.jpg
 category: arts and culture
 context: Alserkal Arts Foundation, Alserkal Avenue
