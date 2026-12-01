@@ -61,6 +61,18 @@ images:
     alt: "The lone tree standing in the sand under a grey sky"
     w: 1716
     h: 2576
+  - file: 15.jpg
+    alt: "An empty sandy lot and a crossroads seen from above in the haze, workers standing by the crosswalk"
+    w: 2400
+    h: 1599
+  - file: 16.jpg
+    alt: "Cars parked in long rows along a road beside an empty lot, seen from high above in fog"
+    w: 1716
+    h: 2576
+  - file: 17.jpg
+    alt: "A half-built structure and site cabins in an empty desert lot, disappearing into fog"
+    w: 1716
+    h: 2576
 ---
 
 I used to take walks around my house, discovering the neighborhood and taking pictures of things that stood out to me.
