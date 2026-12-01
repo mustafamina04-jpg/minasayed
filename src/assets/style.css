@@ -161,6 +161,8 @@ a, a *, button, button *, .studio-link { cursor: url("cursor.svg") 26 6, pointer
 /* Portrait at the top of the About text */
 .portrait { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 0 16px; }
 .about .portrait { max-width: 420px; margin-bottom: 24px; }
+.portrait + .photo-credit { margin: -10px 0 16px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.02em; color: var(--accent); }
+.about .portrait + .photo-credit { margin: -16px 0 24px; }
 .left-top { overflow: hidden; margin-bottom: 16px; }
 .about-panel { flex: 1; min-height: 0; }
 
